@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Standup, type Mode } from "./features/standup/Standup";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -34,7 +34,7 @@ function openSettingsFab(): void {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [name, setName] = useState(() => readString(STORAGE.name, ""));
   const [tagId, setTagId] = useState<number | null>(() => readMaybeNumber(STORAGE.tagId));
   const [duration, setDuration] = useState(() => readNumber(STORAGE.duration, 60));
